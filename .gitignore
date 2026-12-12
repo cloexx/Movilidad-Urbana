@@ -1,0 +1,42 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bases de datos y datos GPS
+servidor/datos/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.jsonl
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Android Studio
+.gradle/
+.idea/
+local.properties
+**/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# OpenStreetMap
+cache/
+
+# C++
+*.exe
+*.o
+
+# Windows
+Thumbs.db
+.DS_Store
