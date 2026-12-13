@@ -15,7 +15,8 @@ EXPORTES = DATOS / "exportes"
 
 VISUALIZADOR = SERVIDOR.parent / "visualizador"
 
-os.environ.get("PUNO_API_KEY", "cambia-esta-clave")
+
+API_KEY = os.environ.get("PUNO_API_KEY", "cambia-esta-clave")
 
 # --- Zona piloto ---
 
