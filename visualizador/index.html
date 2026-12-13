@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel de investigación - Movilidad Urbana de Puno</title>
+
+    <!-- Estilos de Leaflet -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+
+        <h1>
+            Panel de investigación
+            <small>Movilidad urbana de Puno</small>
+        </h1>
+
+        <div id="aviso-sim" class="aviso" hidden>
+            Hay datos SIMULADOS en la base.
+            No presentarlos como datos reales.
+        </div>
+
+        <div class="tarjetas">
+
+            <div>
+                <span>Calles observadas</span>
+                <b id="k-calles">-</b>
+            </div>
+
+            <div>
+                <span>Recorridos</span>
+                <b id="k-rec">-</b>
+            </div>
+
+            <div>
+                <span>Velocidad promedio</span>
+                <b id="k-vel">-</b>
+            </div>
+
+            <div>
+                <span>Posibles anomalías</span>
+                <b id="k-anom">-</b>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- NAVEGACIÓN ENTRE GRAFOS -->
+    <nav class="pestanas">
+
+        <button data-vista="1" class="activa">
+            Grafo 1 - Cobertura
+        </button>
+
+        <button data-vista="2">
+            Grafo 2 - Tráfico
+        </button>
+
+        <button data-vista="3">
+            Grafo 3 - Día y hora
+        </button>
+
+    </nav>
+
+
+    <!-- CONTROLES DEL MAPA -->
+    <div class="controles">
+
+        <label id="c-dia" hidden>
+
+            Día
+
+            <select id="dia">
+                <option value="0">Lunes</option>
+                <option value="1">Martes</option>
+                <option value="2">Miércoles</option>
+                <option value="3">Jueves</option>
+                <option value="4">Viernes</option>
+                <option value="5">Sábado</option>
+                <option value="6">Domingo</option>
+            </select>
+
+        </label>
+
+        <label id="c-hora" hidden>
+
+            Hora
+
+            <select id="hora"></select>
+
+        </label>
+
+        <div class="leyenda" id="leyenda"></div>
+
+    </div>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- Mapa interactivo -->
+        <div id="mapa"></div>
+
+
+        <!-- PANEL LATERAL -->
+        <aside>
+
+            <!-- Información de la calle -->
+            <section id="detalle">
+
+                <h2>Calle</h2>
+
+                <p class="nota">
+                    Haz clic en una calle del mapa.
+                </p>
+
+            </section>
+
+
+            <!-- Anomalías detectadas -->
+            <section>
+
+                <h2>Posibles anomalías</h2>
+
+                <ul id="anomalias"></ul>
+
+            </section>
+
+
+            <!-- Recorridos registrados -->
+            <section>
+
+                <h2>Recorridos</h2>
+
+                <ul id="recorridos"></ul>
+
+            </section>
+
+
+            <!-- Descarga de datasets -->
+            <section>
+
+                <h2>Datasets</h2>
+
+                <p class="descargas">
+
+                    <a href="/api/exportar/aristas.csv">
+                        aristas.csv
+                    </a>
+
+                    <a href="/api/exportar/observaciones.csv">
+                        observaciones.csv
+                    </a>
+
+                    <a href="/api/exportar/perfiles.csv">
+                        perfiles.csv
+                    </a>
+
+                    <a href="/api/exportar/anomalias.csv">
+                        anomalias.csv
+                    </a>
+
+                    <a href="/api/exportar/grafo.geojson">
+                        grafo.geojson
+                    </a>
+
+                </p>
+
+                <label class="clave">
+
+                    Clave API
+
+                    <input
+                        id="clave"
+                        type="password"
+                        autocomplete="off"
+                    >
+
+                </label>
+
+                <button id="procesar">
+                    Procesar recorridos nuevos
+                </button>
+
+                <p id="estado-proc" class="nota"></p>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+
+    <!-- Librería Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- JavaScript propio -->
+    <script src="app.js"></script>
+
+</body>
+
+</html>
