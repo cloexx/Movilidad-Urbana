@@ -22,7 +22,7 @@ API_KEY = os.environ.get("PUNO_API_KEY", "cambia-esta-clave")
 
 CENTRO = (-15.8402, -70.0219)
 
-RADIO_M = 700
+RADIO_M = 3000
 
 CRS_METRICO = "EPSG:32719"
 
