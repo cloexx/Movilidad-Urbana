@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage[colorlinks=true,urlcolor=azul2,linkcolor=black]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\definecolor{azul}{HTML}{0B3D6E}
+\definecolor{azul2}{HTML}{1565C0}
+\definecolor{gris}{HTML}{5F6B7A}
+\definecolor{naranja}{HTML}{C0631B}
+\titleformat{\section}{\large\bfseries\color{azul}}{\thesection.}{0.5em}{}[{\color{azul2}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\color{azul2}}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.12}
+\setlist{itemsep=2pt,topsep=2pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[R]{\footnotesize\itshape\color{gris} Puno en movimiento: un mapa vivo hecho con celulares $\cdot$ Artículo $\cdot$ UNA Puno, 2026}\fancyfoot[C]{\small\thepage}
+\gappto\captionsspanish{\renewcommand{\tablename}{Tabla}\renewcommand{\figurename}{Figura}}
+\renewcommand{\tablename}{Tabla}\renewcommand{\figurename}{Figura}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\node[inner sep=0] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{figuras/portada_fondo.jpg}};
+\node[text width=16cm,align=center,anchor=north] at ([yshift=-3.3cm]current page.north) {{\color{white}\sffamily {\Large\bfseries UNIVERSIDAD NACIONAL DEL ALTIPLANO\par}\vspace{3pt}{\small\bfseries FACULTAD DE INGENIERÍA MECÁNICA ELÉCTRICA, ELECTRÓNICA Y SISTEMAS\par}\vspace{2pt}{\small\bfseries ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS\par}}};
+\node at ([yshift=-7.3cm]current page.north) {\includegraphics[height=2.5cm]{figuras/escudo_una.png}\hspace{1cm}\includegraphics[height=2.5cm]{figuras/escudo_sistemas.png}};
+\node[text width=15cm,align=center,anchor=north] at ([yshift=-9.6cm]current page.north) {{\color{white}\sffamily {\small\bfseries ARTÍCULO DE INVESTIGACIÓN\par}\vspace{6pt}{\LARGE\bfseries PUNO EN MOVIMIENTO\par}\vspace{6pt}{\footnotesize\itshape Un mapa vivo de la velocidad de sus calles, construido con los celulares de quienes las recorren\par}\vspace{14pt}{\small Curso: Algoritmos y Estructuras de Datos\par\vspace{3pt}Docente: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\par\vspace{3pt}Semestre: IV\par\vspace{10pt}\textbf{PRESENTADO POR:}\par PARILLO UMIÑA, Jhonatan\par RODRIGUEZ AGUILAR, Alain Nelson\par CHOQUE GALVEZ, Luiggi Leonel Yefry\par PANDIA QUISPE, Melvin Marconi\par\vspace{10pt}{\scriptsize Formato de citación y referencias: APA 7.ª edición}\par\vspace{12pt}\textbf{PUNO – PERÚ}\par\textbf{2026}\par}}};
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{2}
+\justifying
+\sloppy
+\begin{center}
+{\small\bfseries\color{naranja} ARTÍCULO ORIGINAL\par}\vspace{6pt}
+{\LARGE\bfseries\color{azul} Puno en movimiento: un mapa vivo hecho con celulares\par}\vspace{6pt}
+{\large\itshape\color{gris} Puno on the move: a living map made with mobile phones\par}\vspace{8pt}
+{\bfseries Jhonatan Parillo Umiña\textsuperscript{1}, Alain Nelson Rodriguez Aguilar\textsuperscript{2}, Luiggi Leonel Yefry Choque Galvez\textsuperscript{3}, Melvin Marconi Pandia Quispe\textsuperscript{4}\par}
+{\footnotesize\itshape\color{gris} \textsuperscript{1–4} Estudiantes de pregrado, Escuela Profesional de Ingeniería de Sistemas, Universidad Nacional del Altiplano, Puno, Perú.\par}
+\end{center}
+\begin{tcolorbox}[colback=azul2!5,colframe=azul2!70,boxrule=0.6pt,arc=2pt,left=8pt,right=8pt]
+{\bfseries\color{azul} Resumen}\par\smallskip\small Las ciudades intermedias del Perú, como Puno, no disponen de datos abiertos sobre la velocidad real de sus calles; los servicios comerciales que sí los tienen los mantienen cerrados. Este trabajo presenta el diseño, la implementación y una evaluación preliminar de un sistema de crowdsensing vehicular que convierte recorridos GPS de teléfonos Android en observaciones de velocidad por tramo de calle y por franja horaria. El sistema integra una aplicación en Kotlin con servicio de ubicación en primer plano, una API en FastAPI con SQLite, un grafo vial descargado de OpenStreetMap con OSMnx, un emparejamiento espacial de puntos con calles basado en un índice STRtree, perfiles temporales, detección estadística de posibles anomalías, un panel web en Leaflet y un componente académico en C++17 (listas de adyacencia, Welford, BFS y Dijkstra). Sobre la red real de Puno (2727 nodos y 4139 aristas en un radio de 3 km; una sola componente conexa) se ejecutó el sistema completo. Con 308 recorridos simulados y rotulados como tales, el procesamiento generó 1676 observaciones sobre 450 de 539 aristas de la zona piloto y reprodujo la anomalía programada; las dos pruebas automáticas pasaron. Las siete primeras capturas reales (20 puntos GPS) solo dejaron 2 puntos válidos, situados a unos 150 m de la vía más cercana, por lo que todavía no existen velocidades reales. El aporte es un flujo reproducible de punta a punta y un diagnóstico honesto de lo que falta para producir el primer dataset abierto de movilidad de Puno.\par\smallskip\textbf{Palabras clave:} crowdsensing vehicular; movilidad urbana; teoría de grafos; map-matching; OpenStreetMap; Dijkstra; Puno.
+\end{tcolorbox}
+\begin{tcolorbox}[colback=azul2!5,colframe=azul2!70,boxrule=0.6pt,arc=2pt,left=8pt,right=8pt]
+{\bfseries\color{azul} Abstract}\par\smallskip\small Mid-sized Peruvian cities such as Puno lack open data on actual street speeds; commercial providers that hold such data keep it closed. This paper presents the design, implementation and preliminary evaluation of a vehicular crowdsensing system that turns GPS trips recorded by Android phones into speed observations per street segment and time slot. The system combines a Kotlin app with a foreground location service, a FastAPI/SQLite server, a road graph downloaded from OpenStreetMap with OSMnx, STRtree-based spatial map matching, temporal profiles, statistical anomaly flags, a Leaflet dashboard and a C++17 academic component (adjacency lists, Welford, BFS and Dijkstra). The full pipeline ran on Puno's real street network (2,727 nodes and 4,139 edges within 3 km; one connected component). With 308 clearly labelled simulated trips, processing produced 1,676 observations on 450 of 539 pilot-area edges and recovered the scripted anomaly; both automated tests passed. The first seven real captures (20 GPS fixes) yielded only 2 valid points, about 150 m from the nearest drivable edge, so no real speeds exist yet. The contribution is a reproducible end-to-end pipeline and a candid diagnosis of what is still needed to build Puno's first open mobility dataset.\par\smallskip\textbf{Keywords:} vehicular crowdsensing; urban mobility; graph theory; map matching; OpenStreetMap; Dijkstra; Puno.
+\end{tcolorbox}
+\section{Introducción}
+Cualquier persona que se desplaza por Puno sabe que una misma calle no se comporta igual a las siete de la mañana que a las tres de la tarde. Sin embargo, esa experiencia cotidiana no está registrada en ninguna fuente abierta. OpenStreetMap ofrece la geometría de las calles (Haklay \& Weber, 2008), pero no su velocidad; las plataformas comerciales sí calculan velocidades a partir de teléfonos y vehículos, aunque no publican los datos. En consecuencia, los trabajos locales que calculan rutas cortas suelen asignar a cada calle un peso fijo, normalmente la distancia, como si el tránsito fuera constante a lo largo del día (Contreras Chuquitarqui \& Ticona Velasquez, 2025).
+
+El crowdsensing móvil propone usar los sensores de los teléfonos de muchas personas como una red de medición distribuida (Ganti et al., 2011), (Capponi et al., 2019). Experimentos como Mobile Century mostraron que una fracción pequeña de vehículos equipados con teléfonos GPS basta para estimar la velocidad del flujo en una autopista (Herrera et al., 2010). Este artículo aplica esa idea a una escala mucho más modesta y local: un equipo de estudiantes, un curso de Algoritmos y Estructuras de Datos y una zona piloto de Puno.
+
+El proyecto no empezó así. Su primera versión comparaba el algoritmo de Dijkstra con la optimización por colonia de hormigas (ACO) en un grafo ficticio de 20 nodos; la segunda añadió un algoritmo goloso sobre 25 esquinas aproximadas del centro de Puno. Ambas mostraron que el algoritmo de ruta no era el cuello de botella: sin pesos medidos, cualquier algoritmo optimiza sobre supuestos. El proyecto se reorientó entonces hacia la obtención de esos pesos.
+
+\textbf{Problema.} No existe un procedimiento abierto y reproducible para recolectar, asociar a la red vial y resumir por franja horaria la velocidad observada en las calles de Puno.
+
+\textbf{Objetivo general.} Diseñar, implementar y evaluar preliminarmente un sistema de crowdsensing vehicular que recolecte recorridos GPS, los asocie a un grafo vial de Puno y produzca observaciones temporales de velocidad por arista. Los objetivos específicos son: (i) capturar y transmitir recorridos desde Android con consentimiento; (ii) construir el grafo vial y emparejar puntos con aristas; (iii) calcular perfiles, velocidades de referencia y posibles anomalías; (iv) visualizar cobertura y estado de las calles y exportar un dataset agregado; y (v) aplicar estructuras de datos del curso en un componente C++ que calcule rutas de menor tiempo.
+
+\textbf{Contribuciones.} (1) Un sistema funcional de cinco módulos con código y pruebas; (2) la ejecución del flujo completo sobre la red real de Puno con datos simulados rotulados, incluida la verificación cruzada de Dijkstra en C++ y Python; (3) un diagnóstico cuantitativo de las primeras capturas reales, que explica por qué aún no hay velocidades medidas; y (4) una discusión sobre la escasez de datos, que resulta ser el problema central incluso con cientos de recorridos.
+
+\section{Trabajos relacionados}
+\textbf{Crowdsensing de tráfico.} Mobile Century utilizó 100 vehículos con teléfonos GPS en un tramo de autopista de California (Herrera et al., 2010). Nericell añadió acelerómetro y micrófono para detectar baches, frenadas y bocinas en el tránsito heterogéneo de Bangalore (Mohan et al., 2008), un contexto más parecido al de Puno. VTrack estimó tiempos de viaje con teléfonos y estudió el compromiso entre energía y frecuencia de muestreo (Thiagarajan et al., 2009). T-Drive explotó trayectorias de más de 30\,000 taxis de Pekín para recomendar rutas dependientes de la hora (Yuan et al., 2010).
+
+\textbf{Map-matching.} Asociar puntos GPS con calles es el paso crítico. La asignación a la vía más cercana es simple pero falla en cruces y calles paralelas (Quddus et al., 2007). Los métodos con modelos ocultos de Markov (Newson \& Krumm, 2009), el ST-Matching para muestreo bajo (Lou et al., 2009) y la librería FMM (Yang \& Gidófalvi, 2018), (Yang, s.f.) incorporan la topología y la continuidad temporal. Zheng (2015) resume el preprocesamiento de trayectorias: limpieza, segmentación y emparejamiento.
+
+\textbf{Grafos viales y rutas.} OSMnx permite descargar redes de OpenStreetMap como grafos analizables (Boeing, 2017), (Boeing, 2025). El algoritmo de Dijkstra (1959) sigue siendo la base de los planificadores de rutas, con variantes y aceleraciones revisadas por Bast et al. (2016); Zhan y Noon (1998) mostraron que los resultados dependen de evaluar sobre redes viales reales.
+
+\textbf{Contexto latinoamericano y local.} En Bogotá, el prototipo SITYMUR midió el tráfico con GPS y comunicación celular y documentó los retos de comunicación, procesamiento y publicación de los datos (Bravo et al., 2013); en Santiago de Chile, Cortés et al. (2011) diagnosticaron velocidades comerciales con datos GPS de más de 6000 buses; y en Ciudad de México el Mapatón CDMX convocó a voluntarios con teléfonos para mapear las rutas de microbuses (mapeadora, 2016). En el Perú, una tesis de Piura desarrolló una app de reporte manual de incidencias (Espinoza Yovera, 2025), y en Puno los antecedentes tratan la optimización de recorridos de taxis con metaheurísticas (Contreras Chuquitarqui \& Ticona Velasquez, 2025) o la geolocalización de buses universitarios (Choque Suca \& Orihuela Condori, 2025). Ninguno de los trabajos locales revisados convierte trayectorias GPS en velocidades por arista y franja horaria.
+
+\section{Metodología}
+\subsection{Diseño y evolución del proyecto}
+Se siguió un enfoque de investigación aplicada con desarrollo tecnológico y validación computacional. La Figura 1 resume la evolución reconstruida a partir de los documentos y del historial de Git: dos prototipos de rutas (noviembre de 2026), una guía de construcción por módulos y una implementación registrada en 34 commits entre el 12 y el 15 de diciembre, documentada en el manual técnico del equipo. Cada módulo se cerró solo tras cumplir un criterio verificable.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{figuras/f_evolucion.png}
+\caption{Evolución del proyecto, desde la comparación de algoritmos de ruta sobre grafos ficticios hasta el sistema de crowdsensing. Fuente: documentos del equipo e historial del repositorio.}
+\end{figure}
+\subsection{Arquitectura del sistema}
+El sistema separa la captura, el almacenamiento, el procesamiento y la visualización (Figura 2, Tabla 1). Los puntos crudos nunca se modifican; todo lo calculado (observaciones, perfiles, referencias y anomalías) puede borrarse y regenerarse.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{figuras/f_arquitectura.png}
+\caption{Arquitectura del sistema implementado y flujo de datos entre sus componentes.}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{Componentes, tecnologías y producto de cada módulo.}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\RaggedRight\arraybackslash}p{0.207\linewidth}>{\RaggedRight\arraybackslash}p{0.282\linewidth}>{\RaggedRight\arraybackslash}p{0.451\linewidth}}
+\toprule
+\textbf{Módulo} & \textbf{Tecnología} & \textbf{Producto} \\
+\midrule
+1. Recolector & Kotlin, Jetpack Compose, Fused Location, osmdroid & Recorridos en archivos JSONL locales y envío JSON \\
+2. Servidor & FastAPI, Pydantic, SQLite & Recepción idempotente y consultas para el panel \\
+3. Grafo y map-matching & OSMnx, Shapely (STRtree), pyproj & Aristas de la red y observaciones de velocidad \\
+4. Análisis temporal & pandas, NumPy, estadística & Perfiles, referencias, anomalías, CSV y GeoJSON \\
+5. Panel & Leaflet, JavaScript & Tres vistas del grafo, detalle por calle y descargas \\
+Complemento & C++17 & Listas de adyacencia, Welford, BFS y Dijkstra \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Recolección de datos}
+La aplicación RutaPuno pide un consentimiento explícito la primera vez y registra la ubicación solo mientras el conductor mantiene activo un recorrido, mediante un servicio en primer plano con notificación visible. Se solicita un punto cada 2 s con prioridad de alta precisión. Cada punto guarda latitud, longitud, altitud, velocidad (m/s), precisión estimada (m), rumbo y marca de tiempo UTC. Los recorridos se escriben en archivos JSONL dentro del almacenamiento privado de la app y se envían manualmente a POST /api/recorridos con una clave en la cabecera X-API-Key. Si el identificador ya existe, el servidor no duplica el recorrido. La concepción visual del producto, elaborada por el equipo antes de programar, se muestra en la Figura 3; es una imagen ilustrativa, no una captura del sistema.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figuras/f_concepto.jpg}
+\caption{Imagen conceptual elaborada por el equipo para comunicar el producto: app del conductor y panel de análisis. Sus cifras (45/120 calles, 38 recorridos, 24 km/h, «Av. Floral») son ilustrativas y no provienen del sistema.}
+\end{figure}
+\subsection{Procesamiento y map-matching}
+Cada recorrido pasa por cinco pasos: (1) ordenar por tiempo y descartar duplicados, puntos con precisión peor que 25 m y saltos que implican más de 90 km/h; (2) proyectar a UTM zona 19 S (EPSG:32719) para medir en metros; (3) buscar la arista más cercana con un índice STRtree (Leutenegger et al., 1997), aceptando solo distancias de hasta 20 m; (4) corregir etiquetas aisladas cuando sus dos vecinos coinciden; y (5) agrupar puntos consecutivos de una misma arista en un tramo. La velocidad del tramo es la mediana de las velocidades GPS; si faltan, se calcula dividiendo la distancia recorrida en metros entre el tiempo transcurrido en segundos y multiplicando el resultado por 3,6 para expresarlo en km/h.
+
+Los tramos de menos de 2 puntos se descartan, al igual que los de velocidad inferior a 2 km/h durante más de 120 s (vehículo estacionado). Cada tramo aceptado se convierte en una observación con arista, velocidad, día de la semana y hora local (UTC\textminus{}5).
+
+\subsection{Modelado de la ciudad mediante grafos}
+La red se modela como un grafo: los nodos son intersecciones o extremos de vía y las aristas, tramos de calle entre ellos, con identificador, longitud, tipo de vía y geometría. OSMnx descarga la red de circulación vehicular alrededor del centro configurado (\textminus{}15,8402; \textminus{}70,0219) (Boeing, 2017). En este MVP el grafo se convierte en no dirigido, decisión que simplifica la agregación pero no respeta los sentidos de circulación. El radio inicial de 700 m produjo 340 nodos y 539 aristas; luego se amplió a 3000 m (Figura 4).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{figuras/f_red_vial.png}
+\caption{Red vial de Puno usada por el sistema, descargada de OpenStreetMap y almacenada en SQLite. (a) Radio de 3000 m coloreado por tipo de vía; el recuadro indica la zona piloto inicial. (b) Zona de 700 m con sus intersecciones según grado. Elaboración propia con los datos del proyecto.}
+\end{figure}
+\subsection{Perfiles temporales, estado de la calle y anomalías}
+Para cada arista, día y hora se calculan el número de observaciones, la velocidad media, la desviación estándar, el tiempo medio y la última observación. La velocidad habitual de una arista es el percentil 85 de sus observaciones cuando la arista tiene al menos 10 observaciones; si no hay suficientes, se usa un valor supuesto por tipo de vía (por ejemplo, 30 km/h en calles residenciales), marcado como tal. El estado de una franja se obtiene comparando su velocidad media con la velocidad habitual de la calle: es normal si conserva al menos el 75 \% de la velocidad habitual; lenta si conserva entre el 50 \% y el 75 \%; muy lenta si baja de la mitad; y se marca como «pocos datos» si tiene menos de 3 observaciones. Una observación se marca como posible anomalía cuando existen al menos 5 observaciones previas de la misma arista en la misma hora o en una hora contigua, la velocidad observada es al menos 50 \% menor que la media de ese historial y, además, se aleja de esa media en más de dos desviaciones estándar hacia abajo, un criterio de desviación por tramo en la línea de Lan et al. (2014).
+
+El sistema no atribuye causas: una alerta puede deberse a congestión, a una obra o a ruido del GPS, y el panel la presenta como «posible anomalía, requiere verificación».
+
+\subsection{Servidor, panel y componente C++}
+La API expone el resumen del sistema, las calles como GeoJSON (Butler et al., 2016) (sin parámetros para la cobertura, con hora o con día y hora para el estado), el detalle de una calle, las anomalías y las descargas. El panel Leaflet ofrece tres vistas de un mismo grafo: cobertura, tráfico por hora y día y hora. Los archivos exportados no contienen identificadores de recorrido ni puntos individuales, porque pocos puntos de lugar y hora bastan para reidentificar a una persona (de Montjoye et al., 2013); esto responde además a la Ley 29733 (Ley N.º 29733, 2011). El programa en C++17 reconstruye el grafo desde aristas.csv y observaciones.csv con listas de adyacencia, acumula media y varianza por arista con el algoritmo de Welford (1962), cuenta componentes conexas con BFS y calcula la ruta de menor tiempo con Dijkstra y cola de prioridad (Dijkstra, 1959), (Cormen et al., 2022). El peso de cada arista es su longitud dividida entre su velocidad media observada, o 30 km/h si no tiene datos.
+
+\subsection{Protocolo de evaluación}
+La evaluación de este artículo se hizo reejecutando el proyecto entregado, no copiando cifras de los documentos. En un entorno Linux se instalaron las dependencias, se ejecutaron las pruebas automáticas (pytest), se reprocesó desde cero la base simulada, se compiló el programa C++ con -Wall -Wextra, se levantó la API con dos bases de datos y se capturó el panel con un navegador sin interfaz. Se usaron tres conjuntos de datos claramente separados (Tabla 2). La aplicación Android no se pudo compilar en este entorno (requiere Android Studio y SDK); su funcionamiento se documenta a partir del código y de los registros de las capturas reales recibidas por el servidor.
+
+\begin{table}[H]
+\centering
+\caption{Conjuntos de datos del proyecto (estado al 15 de diciembre de 2026).}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\RaggedRight\arraybackslash}p{0.226\linewidth}>{\RaggedRight\arraybackslash}p{0.160\linewidth}>{\RaggedRight\arraybackslash}p{0.179\linewidth}>{\RaggedRight\arraybackslash}p{0.376\linewidth}}
+\toprule
+\textbf{Base} & \textbf{Grafo} & \textbf{Recorridos / puntos} & \textbf{Naturaleza} \\
+\midrule
+datos/puno.db & 700 m: 539 aristas & 308 / 14\,414 & Simulados (rotulados simulado = 1) sobre geometría real de OSM \\
+datos/reales/puno.db & 700 m: 539 aristas & 5 / 15 & Reales, teléfono moto g06 (primeras pruebas) \\
+datos/reales\_3000/puno.db & 3000 m: 4139 aristas & 7 / 20 & Reales: copia de los anteriores más dos recorridos nuevos \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Resultados y visualizaciones}
+\subsection{Red vial de Puno}
+La descarga de 3000 m produjo 4139 aristas y 329,1 km de vías; el programa C++ reconstruyó a partir del CSV 2727 nodos y verificó una sola componente conexa, comprobación que el manual técnico había dejado pendiente. El 77,7 \% de las aristas son residenciales, 13,2 \% terciarias y solo 341 (8,2 \%) corresponden a vías troncales, primarias o secundarias. La zona de 700 m, con 340 nodos y 37,7 km de vías, también forma una única componente; en ella predominan las intersecciones de grado 3 (169) y 4 (121) (Figura 4b).
+
+\subsection{Verificación del software}
+Las dos pruebas automáticas pasaron (2 passed en 2,6 s). La prueba de flujo crea una grilla ficticia de 60 aristas, simula recorridos, envía uno por la API sin clave (respuesta 401) y con clave (aceptado y luego detectado como duplicado), procesa y comprueba cobertura, colores, anomalías y exportación. Al reprocesar desde cero la base simulada se obtuvieron exactamente las mismas cifras que las almacenadas: 1676 observaciones, 1360 perfiles, 539 referencias y 3 posibles anomalías, lo que confirma que el procesamiento es determinista y reproducible.
+
+\subsection{Panel con datos simulados}
+La base simulada contiene 308 recorridos (300 aleatorios, 7 del guion de anomalía y 1 de prueba) con 14\,414 puntos, de los cuales 12\,539 (87,0 \%) superaron la limpieza. Se generaron observaciones en 450 de las 539 aristas (83,5 \%), con velocidad media de 26,8 km/h (Figura 5). Todas las cifras de esta subsección provienen de datos simulados y no describen el tránsito real de Puno; el propio panel lo advierte con una franja naranja.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/sim_g1.png}
+\caption{Panel de investigación, Grafo 1 (cobertura): aristas con observaciones (azul) y sin observaciones (gris punteado) en la zona de 700 m. Datos SIMULADOS. Captura del sistema en ejecución; el mapa base no se cargó por falta de acceso a los servidores de teselas.}
+\end{figure}
+La vista de tráfico expone el principal hallazgo de la simulación: la escasez de datos por franja. A las 18:00, considerando todos los días, solo 19 aristas reúnen 3 o más observaciones para recibir color (11 normales y 8 muy lentas); 131 tienen pocos datos y 389 ninguno (Figura 6). De los 1360 perfiles (combinaciones de calle, día y hora), solo 46 alcanzan 3 o más observaciones, y apenas 7 aristas llegan a 10 observaciones para calcular un percentil 85 propio; las otras 532 usan la referencia supuesta por tipo de vía.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/sim_g2.png}
+\caption{Grafo 2 (tráfico) a las 18:00. Solo las aristas con al menos tres observaciones en la franja reciben color; el resto aparece como «pocos datos» o «sin datos». Datos SIMULADOS.}
+\end{figure}
+El guion de anomalía (seis días a velocidad normal y uno a 5 km/h sobre la misma avenida a las 10:00) fue detectado: la Avenida Costanera, una arista de 518,6 m, registró tres observaciones consecutivas del mismo evento a 5 km/h frente a medias históricas de 32,6 a 38,7 km/h, con variaciones de \textminus{}84,7 \% a \textminus{}87,1 \% y quedaron entre 2 y 20 desviaciones estándar por debajo de su media (Figura 7). No se marcó ninguna otra arista.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/sim_g3.png}
+\caption{Grafo 3 (sábado, 10:00) con la arista de la anomalía programada resaltada y su ficha: velocidad habitual, velocidad registrada, variación y puntaje z. Datos SIMULADOS.}
+\end{figure}
+\subsection{Primeras capturas reales}
+El servidor recibió siete recorridos reales desde un teléfono moto g06 entre el 14 y el 15 de diciembre de 2026, con 1 a 7 puntos cada uno y duraciones de 0,2 a 44 s: fueron pruebas de conexión, no recorridos de campo. De los 20 puntos, 18 tenían una precisión estimada entre 42 y 314 m y fueron descartados; solo 2 (10 \%), con 11,5 y 13,6 m, resultaron válidos (Figura 8). Al reprocesarlos sobre el grafo de 3000 m, ambos quedaron a 150 y 154 m de la arista vehicular más cercana, por encima de la tolerancia de 20 m, de modo que no se generó ninguna observación (Figura 9). El resultado es coherente con capturas hechas en interiores o fuera de la red vehicular, donde la precisión del GPS de un teléfono se degrada (Merry \& Bettinger, 2019).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figuras/f_gps_real.png}
+\caption{Precisión estimada de los 20 puntos GPS reales recibidos, por recorrido (escala logarítmica). Solo dos puntos cumplen el umbral de 25 m.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/real_g1.png}
+\caption{Panel conectado a la base real con el grafo de 3000 m: 0 de 4139 aristas observadas y 7 recorridos recibidos. Captura del sistema en ejecución.}
+\end{figure}
+\subsection{Rutas de menor tiempo frente a rutas de menor distancia}
+Para ilustrar el uso de los pesos temporales se calculó la ruta entre los dos nodos más alejados de la zona de 700 m con las velocidades simuladas (Figura 10). La ruta de menor tiempo del programa C++ tiene 26 aristas, 2067,6 m y 4,42 min; una implementación independiente en Python con NetworkX dio exactamente el mismo resultado. La ruta de menor distancia tiene 28 aristas y 2049,6 m, pero con los mismos pesos tardaría 4,53 min. La diferencia es pequeña (2,4 \%) y depende de velocidades inventadas, pero muestra el mecanismo: con datos reales, el camino más corto y el más rápido pueden dejar de coincidir.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figuras/f_rutas.png}
+\caption{Ruta de menor distancia (naranja) y de menor tiempo (azul) calculadas con Dijkstra sobre la red real de 700 m, usando velocidades SIMULADAS como pesos.}
+\end{figure}
+\subsection{Rendimiento medido}
+En el entorno de evaluación (2 núcleos), el pipeline completo reprocesó los 308 recorridos simulados en 0,59 s. Construir el índice espacial tomó 7 ms con 539 aristas y 57 ms con 4139; emparejar los 14\,414 puntos tomó 85 ms y 116 ms, respectivamente. El programa C++ (lectura, estadísticas, BFS y ordenamiento) tardó 2,5 ms con el grafo de 700 m y 6,3 ms con el de 3000 m. Estos tiempos son mediciones únicas en un entorno de laboratorio y no constituyen un estudio de rendimiento.
+
+\section{Costo computacional de cada etapa}
+La Tabla 3 describe, en palabras, cómo crece el trabajo de cada etapa cuando aumentan los puntos, las calles o las observaciones. El índice STRtree se construye ordenando las cajas envolventes de las aristas (Leutenegger et al., 1997); la búsqueda del vecino más cercano visita en la práctica un número pequeño de candidatos. Con listas de adyacencia la memoria del grafo crece en proporción al número de calles e intersecciones, lo que resulta adecuado para redes viales dispersas, donde cada intersección tiene pocos vecinos (Cormen et al., 2022), (Barthélemy, 2011).
+
+\begin{table}[H]
+\centering
+\caption{Costo de las etapas principales del sistema.}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\RaggedRight\arraybackslash}p{0.301\linewidth}>{\RaggedRight\arraybackslash}p{0.357\linewidth}>{\RaggedRight\arraybackslash}p{0.282\linewidth}}
+\toprule
+\textbf{Etapa} & \textbf{Cómo crece el trabajo} & \textbf{Observación} \\
+\midrule
+Limpieza de un recorrido & Un poco más que proporcional al número de puntos & La parte más pesada es ordenar los puntos por hora \\
+Construcción del índice STRtree & Un poco más que proporcional al número de calles & Se hace una sola vez por cada procesamiento \\
+Emparejamiento de puntos & Cada punto revisa solo unas pocas calles candidatas & El índice evita comparar con toda la red \\
+Perfiles por calle y hora & Un poco más que proporcional al número de observaciones & Agrupa por calle, día y hora \\
+Detección de anomalías & Proporcional a las observaciones por el tamaño de su historial & Usa un índice por calle y hora \\
+Promedios con Welford (C++) & Trabajo fijo por cada observación nueva & No necesita guardar las observaciones anteriores \\
+BFS (componentes conexas) & Proporcional al número de calles e intersecciones & Recorre cada elemento una vez \\
+Dijkstra con cola de prioridad & Algo más que proporcional al tamaño de la red & Suficiente para una ciudad como Puno (Fredman \& Tarjan, 1987) \\
+\bottomrule
+\end{tabular}
+\end{table}
+La etapa más costosa a largo plazo es la detección de anomalías, porque cada observación consulta su historial en la base. Con el índice compuesto existente el costo es aceptable para el piloto; para meses de datos convendría mantener estadísticas incrementales por franja, como ya hace el componente C++ con Welford.
+
+\section{Discusión}
+El resultado más útil no es un mapa de colores, sino la evidencia de que el cuello de botella está en los datos. Incluso con 308 recorridos simulados distribuidos en 14 días, solo el 3,4 \% de los perfiles alcanzó el mínimo de tres observaciones y el 1,3 \% de las aristas tuvo una velocidad habitual propia. T-Drive reportó la misma dificultad con decenas de miles de taxis (Yuan et al., 2010). Para un piloto en Puno, la consecuencia práctica es concentrar los recorridos en pocos circuitos repetidos, en lugar de recorrer muchas calles una sola vez.
+
+Frente a los antecedentes, el sistema aporta la integración local de las etapas que en la literatura aparecen separadas: captura voluntaria como en Mobile Century (Herrera et al., 2010), emparejamiento con la red como en VTrack (Thiagarajan et al., 2009), perfiles por franja y alertas por desviación (Lan et al., 2014), y publicación de datos agregados. A diferencia de la app de Piura, que depende de reportes manuales (Espinoza Yovera, 2025), la medición es automática; y a diferencia de los trabajos de rutas en Puno (Contreras Chuquitarqui \& Ticona Velasquez, 2025), los pesos del grafo podrían provenir de mediciones y no de supuestos.
+
+La evolución del proyecto también deja una lección metodológica: comparar Dijkstra y ACO sobre un grafo ficticio solo podía confirmar lo conocido, que Dijkstra es exacto y la metaheurística aproximada. Mover el esfuerzo hacia la medición convirtió a Dijkstra en una herramienta y no en el objeto de estudio.
+
+\section{Limitaciones}
+\begin{itemize}
+\item No existen todavía velocidades reales: las siete capturas reales fueron pruebas breves y ninguna produjo observaciones. Todas las cifras de tráfico de este artículo son simuladas.
+\item La aplicación Android no se compiló ni se ejecutó en este estudio, por lo que no se presentan capturas de su interfaz; el envío físico se probó por USB con adb reverse, sin conexión remota.
+\item El map-matching por vía más cercana es geométrico y puede equivocarse en cruces y calles paralelas; no se ha medido su exactitud con datos de campo.
+\item El grafo es no dirigido y no respeta sentidos de circulación ni restricciones de giro; las rutas son estimaciones académicas, no indicaciones de conducción.
+\item Las velocidades de referencia por tipo de vía son supuestos, y los umbrales de 75 \% y 50 \% deben justificarse con datos reales.
+\item Las capturas del panel no muestran el mapa base por falta de acceso a los servidores de teselas en el entorno de evaluación.
+\end{itemize}
+\section{Conclusiones}
+Se implementó y verificó un sistema completo que lleva un punto GPS desde un teléfono hasta una observación de velocidad por arista, un perfil por franja horaria, una posible anomalía y un dataset agregado sobre la red real de Puno. Con datos simulados, el flujo es correcto, reproducible y rápido, y recuperó la anomalía programada. Con datos reales, la cadena de transmisión funciona, pero las primeras capturas no superaron los filtros de calidad. El proyecto demuestra el mecanismo y documenta con cifras lo que aún falta para producir el primer dataset abierto de movilidad de Puno.
+
+\section{Trabajos futuros}
+\begin{itemize}
+\item Ejecutar el protocolo de campo: 2 o 3 circuitos de 15 a 20 min, en franjas de mañana, mediodía y tarde, con al menos tres repeticiones por franja y dos días distintos.
+\item Medir la exactitud del emparejamiento y, si falla en cruces, incorporar un map-matching con modelos ocultos de Markov o la librería FMM (Newson \& Krumm, 2009), (Yang \& Gidófalvi, 2018).
+\item Separar los sentidos de circulación usando el rumbo GPS y adoptar rutas dependientes de la hora en el componente C++.
+\item Habilitar un servidor accesible con HTTPS y envío automático, y redactar el protocolo de consentimiento para taxistas externos al equipo.
+\item Añadir datos que otras fuentes no ofrecen, como baches y frenadas detectados con el acelerómetro (Mohan et al., 2008).
+\end{itemize}
+\section*{Referencias}
+\begingroup\small\setlength{\parindent}{0pt}\RaggedRight
+\hangindent=1.27cm\hangafter=1 Barthélemy, M. (2011). Spatial networks. \textit{Physics Reports, 499}(1–3), 1–101. \url{https://doi.org/10.1016/j.physrep.2010.11.002}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Bast, H., Delling, D., Goldberg, A., Müller-Hannemann, M., Pajor, T., Sanders, P., Wagner, D., \& Werneck, R. F. (2016). Route planning in transportation networks. En L. Kliemann \& P. Sanders (Eds.), \textit{Algorithm engineering} (Lecture Notes in Computer Science, Vol. 9220, pp. 19–80). Springer. \url{https://doi.org/10.1007/978-3-319-49487-6_2}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Boeing, G. (2017). OSMnx: New methods for acquiring, constructing, analyzing, and visualizing complex street networks. \textit{Computers, Environment and Urban Systems, 65}, 126–139. \url{https://doi.org/10.1016/j.compenvurbsys.2017.05.004}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Boeing, G. (2025). Modeling and analyzing urban networks and amenities with OSMnx. \textit{Geographical Analysis, 57}(4), 567–577. \url{https://doi.org/10.1111/gean.70009}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Bravo C., G., Castro B., H., Bautista M., L. J., Bocarejo S., J. P., Rodriguez-Valencia, Á., Pérez-Arteaga, P. F., \& Velázquez G., S. (2013). Retos tecnológicos para medir el tráfico en Bogotá mediante GPS y comunicación celular. \textit{Revista de Ingeniería}, (38), 45–50. \url{https://www.redalyc.org/pdf/1210/121028408007.pdf}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Butler, H., Daly, M., Doyle, A., Gillies, S., Hagen, S., \& Schaub, T. (2016). \textit{The GeoJSON format} (RFC 7946). Internet Engineering Task Force. \url{https://doi.org/10.17487/RFC7946}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Capponi, A., Fiandrino, C., Kantarci, B., Foschini, L., Kliazovich, D., \& Bouvry, P. (2019). A survey on mobile crowdsensing systems: Challenges, solutions, and opportunities. \textit{IEEE Communications Surveys \& Tutorials, 21}(3), 2419–2465. \url{https://doi.org/10.1109/COMST.2019.2914030}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Choque Suca, J. E., \& Orihuela Condori, F. B. (2025). \textit{Desarrollo de un aplicativo móvil para la geolocalización de los buses de la Universidad Nacional del Altiplano - Puno utilizando tecnología GPS/GLONASS} [Tesis de pregrado, Universidad Nacional del Altiplano]. \url{https://repositorio.unap.edu.pe/handle/20.500.14082/27074}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Contreras Chuquitarqui, M. M., \& Ticona Velasquez, Y. K. (2025). \textit{Aplicación de algoritmos metaheurísticos para comparar la optimización de distancias recorridas de las unidades de una empresa de taxi en la ciudad de Puno} [Tesis de pregrado, Universidad Nacional del Altiplano]. \url{https://repositorio.unap.edu.pe/handle/20.500.14082/26350}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Cormen, T. H., Leiserson, C. E., Rivest, R. L., \& Stein, C. (2022). \textit{Introduction to algorithms} (4.ª ed.). MIT Press. \url{https://mitpressbookstore.mit.edu/book/9780262046305}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Cortés, C. E., Gibson, J., Gschwender, A., Munizaga, M., \& Zúñiga, M. (2011). Commercial bus speed diagnosis based on GPS-monitored data. \textit{Transportation Research Part C: Emerging Technologies, 19}(4), 695–707. \url{https://doi.org/10.1016/j.trc.2010.12.008}\par\smallskip
+\hangindent=1.27cm\hangafter=1 de Montjoye, Y.-A., Hidalgo, C. A., Verleysen, M., \& Blondel, V. D. (2013). Unique in the crowd: The privacy bounds of human mobility. \textit{Scientific Reports, 3}, Artículo 1376. \url{https://doi.org/10.1038/srep01376}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. \textit{Numerische Mathematik, 1}(1), 269–271. \url{https://doi.org/10.1007/BF01386390}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Espinoza Yovera, J. D. (2025). \textit{Desarrollo de una aplicación móvil para monitoreo en tiempo real del tráfico en la ciudad de Piura, Perú} [Tesis de pregrado, Universidad de Piura]. Repositorio PIRHUA. \url{https://pirhua.udep.edu.pe/backend/api/core/bitstreams/e0d33a65-d4f7-4673-9657-6523cb18ba40/content}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Fredman, M. L., \& Tarjan, R. E. (1987). Fibonacci heaps and their uses in improved network optimization algorithms. \textit{Journal of the ACM, 34}(3), 596–615. \url{https://doi.org/10.1145/28869.28874}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Ganti, R. K., Ye, F., \& Lei, H. (2011). Mobile crowdsensing: Current state and future challenges. \textit{IEEE Communications Magazine, 49}(11), 32–39. \url{https://doi.org/10.1109/MCOM.2011.6069707}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Haklay, M., \& Weber, P. (2008). OpenStreetMap: User-generated street maps. \textit{IEEE Pervasive Computing, 7}(4), 12–18. \url{https://doi.org/10.1109/MPRV.2008.80}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Herrera, J. C., Work, D. B., Herring, R., Ban, X., Jacobson, Q., \& Bayen, A. M. (2010). Evaluation of traffic data obtained via GPS-enabled mobile phones: The Mobile Century field experiment. \textit{Transportation Research Part C: Emerging Technologies, 18}(4), 568–583. \url{https://doi.org/10.1016/j.trc.2009.10.006}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Lan, J., Long, C., Wong, R. C.-W., Chen, Y., Fu, Y., Guo, D., Liu, S., Ge, Y., Zhou, Y., \& Li, J. (2014). A new framework for traffic anomaly detection. En \textit{Proceedings of the 2014 SIAM International Conference on Data Mining} (pp. 875–883). SIAM. \url{https://doi.org/10.1137/1.9781611973440.100}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Leutenegger, S. T., Lopez, M. A., \& Edgington, J. (1997). STR: A simple and efficient algorithm for R-tree packing. En \textit{Proceedings of the 13th International Conference on Data Engineering} (pp. 497–506). IEEE. \url{https://doi.org/10.1109/ICDE.1997.582015}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Ley N.º 29733, Ley de Protección de Datos Personales. (2011, 3 de julio). \textit{Diario Oficial El Peruano}. \url{https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=23}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Lou, Y., Zhang, C., Zheng, Y., Xie, X., Wang, W., \& Huang, Y. (2009). Map-matching for low-sampling-rate GPS trajectories. En \textit{Proceedings of the 17th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems} (pp. 352–361). ACM. \url{https://doi.org/10.1145/1653771.1653820}\par\smallskip
+\hangindent=1.27cm\hangafter=1 mapeadora. (2016, 19 de diciembre). \textit{Evaluation of participatory transport mapping data: MapatónCDMX} [Entrada de diario]. OpenStreetMap. \url{https://api.openstreetmap.org/user/mapeadora/diary/40098}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Merry, K., \& Bettinger, P. (2019). Smartphone GPS accuracy study in an urban environment. \textit{PLOS ONE, 14}(7), Artículo e0219890. \url{https://doi.org/10.1371/journal.pone.0219890}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Mohan, P., Padmanabhan, V. N., \& Ramjee, R. (2008). Nericell: Rich monitoring of road and traffic conditions using mobile smartphones. En \textit{Proceedings of the 6th ACM Conference on Embedded Network Sensor Systems} (pp. 323–336). ACM. \url{https://doi.org/10.1145/1460412.1460444}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Newson, P., \& Krumm, J. (2009). Hidden Markov map matching through noise and sparseness. En \textit{Proceedings of the 17th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems} (pp. 336–343). ACM. \url{https://doi.org/10.1145/1653771.1653818}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Quddus, M. A., Ochieng, W. Y., \& Noland, R. B. (2007). Current map-matching algorithms for transport applications: State-of-the art and future research directions. \textit{Transportation Research Part C: Emerging Technologies, 15}(5), 312–328. \url{https://doi.org/10.1016/j.trc.2007.05.002}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Thiagarajan, A., Ravindranath, L., LaCurts, K., Madden, S., Balakrishnan, H., Toledo, S., \& Eriksson, J. (2009). VTrack: Accurate, energy-aware road traffic delay estimation using mobile phones. En \textit{Proceedings of the 7th ACM Conference on Embedded Networked Sensor Systems} (pp. 85–98). ACM. \url{https://doi.org/10.1145/1644038.1644048}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Welford, B. P. (1962). Note on a method for calculating corrected sums of squares and products. \textit{Technometrics, 4}(3), 419–420. \url{https://doi.org/10.1080/00401706.1962.10490022}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Yang, C. (s.f.). \textit{FMM: Fast map matching, an open source framework in C++} [Software]. GitHub. \url{https://github.com/cyang-kth/fmm}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Yang, C., \& Gidófalvi, G. (2018). Fast map matching, an algorithm integrating hidden Markov model with precomputation. \textit{International Journal of Geographical Information Science, 32}(3), 547–570. \url{https://doi.org/10.1080/13658816.2017.1400548}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Yuan, J., Zheng, Y., Zhang, C., Xie, W., Xie, X., Sun, G., \& Huang, Y. (2010). T-drive: Driving directions based on taxi trajectories. En \textit{Proceedings of the 18th SIGSPATIAL International Conference on Advances in Geographic Information Systems} (pp. 99–108). ACM. \url{https://doi.org/10.1145/1869790.1869807}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Zhan, F. B., \& Noon, C. E. (1998). Shortest path algorithms: An evaluation using real road networks. \textit{Transportation Science, 32}(1), 65–73. \url{https://doi.org/10.1287/trsc.32.1.65}\par\smallskip
+\hangindent=1.27cm\hangafter=1 Zheng, Y. (2015). Trajectory data mining: An overview. \textit{ACM Transactions on Intelligent Systems and Technology, 6}(3), Artículo 29. \url{https://doi.org/10.1145/2743025}\par\smallskip
+\endgroup
+\end{document}
