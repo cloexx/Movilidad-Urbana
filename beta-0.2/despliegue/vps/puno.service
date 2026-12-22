@@ -1,0 +1,20 @@
+# /etc/systemd/system/puno.service  – servidor en un VPS Linux (alternativa a la laptop)
+[Unit]
+Description=Puno en movimiento - servidor central
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=puno
+WorkingDirectory=/opt/puno/servidor
+Environment=PUNO_TUNEL=no
+ExecStart=/opt/puno/servidor/.venv/bin/python -m puno.servidor
+Restart=always
+RestartSec=5
+# Endurecimiento básico
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+# Solo para descargar o actualizar el grafo vial desde OpenStreetMap
+# (python -m puno.grafo). No es necesario para recibir datos.
+osmnx>=2.0

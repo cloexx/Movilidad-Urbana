@@ -1,0 +1,14 @@
+# Túnel con nombre y dominio FIJO administrado localmente (opción avanzada).
+# Pasos (una sola vez, en la laptop):
+#   cloudflared tunnel login
+#   cloudflared tunnel create puno
+#   cloudflared tunnel route dns puno puno.tudominio.org
+# Copia este archivo a %USERPROFILE%\.cloudflared\config.yml y ajusta las rutas.
+tunnel: puno
+credentials-file: C:\Users\TU_USUARIO\.cloudflared\<ID-DEL-TUNEL>.json
+ingress:
+  - hostname: puno.tudominio.org
+    service: http://127.0.0.1:8001
+  - service: http_status:404
+# Luego, en servidor/.env:  PUNO_TUNEL=no  y ejecuta  cloudflared service install
+# (o usa el modo token desde el panel de Cloudflare Zero Trust: PUNO_TUNEL=token).

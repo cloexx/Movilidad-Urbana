@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puno en movimiento · Panel de movilidad</title>
+<link rel="icon" href="img/marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<!-- ACCESO -->
+<section id="acceso" class="acceso" hidden>
+  <form id="form-acceso" class="acceso-caja" autocomplete="on">
+    <div class="marca-grande">
+      <img src="img/marca.svg" alt="" width="44" height="44">
+      <div>
+        <strong>Puno en movimiento</strong>
+        <span>Plataforma de recolección y análisis de movilidad urbana</span>
+      </div>
+    </div>
+    <label>Usuario<input name="usuario" autocomplete="username" required></label>
+    <label>Clave<input name="clave" type="password" autocomplete="current-password" required></label>
+    <button class="btn primario" type="submit">Ingresar al panel</button>
+    <p id="acceso-error" class="error" role="alert"></p>
+    <p class="nota">Acceso restringido al equipo de investigación. Los datos de ubicación están protegidos según la Ley N.º 29733.</p>
+  </form>
+</section>
+
+<!-- APLICACIÓN -->
+<div id="app" class="app" hidden>
+  <aside class="lateral" id="lateral">
+    <a class="marca" href="#/dashboard">
+      <img src="img/marca.svg" alt="" width="30" height="30">
+      <span><strong>Puno</strong> en movimiento</span>
+    </a>
+    <nav id="menu" aria-label="Secciones">
+      <p class="grupo">Operación</p>
+      <a href="#/dashboard" data-v="dashboard"><i class="ic ic-panel"></i>Dashboard</a>
+      <a href="#/dispositivos" data-v="dispositivos"><i class="ic ic-movil"></i>Dispositivos</a>
+      <a href="#/recorridos" data-v="recorridos"><i class="ic ic-ruta"></i>Recorridos</a>
+      <p class="grupo">Análisis</p>
+      <a href="#/mapa" data-v="mapa"><i class="ic ic-mapa"></i>Mapa de movilidad</a>
+      <a href="#/grafos" data-v="grafos"><i class="ic ic-grafo"></i>Grafos</a>
+      <a href="#/generador" data-v="generador"><i class="ic ic-generador"></i>Generador de grafos</a>
+      <a href="#/anomalias" data-v="anomalias"><i class="ic ic-alerta"></i>Anomalías</a>
+      <a href="#/estadisticas" data-v="estadisticas"><i class="ic ic-barras"></i>Estadísticas</a>
+      <p class="grupo">Datos</p>
+      <a href="#/datasets" data-v="datasets"><i class="ic ic-tabla"></i>Datasets</a>
+      <a href="#/simulador" data-v="simulador"><i class="ic ic-sim"></i>Simulador</a>
+      <p class="grupo">Sistema</p>
+      <a href="#/estado" data-v="estado"><i class="ic ic-servidor"></i>Estado del servidor</a>
+      <a href="#/configuracion" data-v="configuracion"><i class="ic ic-ajustes"></i>Configuración</a>
+    </nav>
+    <div class="lateral-pie">
+      <a href="/visualizador/" target="_blank" rel="noopener">Visualizador clásico ↗</a>
+      <span id="version"></span>
+    </div>
+  </aside>
+
+  <div class="principal">
+    <header class="barra">
+      <button class="btn-menu" id="btn-menu" aria-label="Menú">☰</button>
+      <div>
+        <h1 id="titulo">Dashboard</h1>
+        <p id="subtitulo" class="subtitulo"></p>
+      </div>
+      <div class="barra-der">
+        <span id="fuente-datos" class="insignia real">Base real</span>
+        <span id="salud" class="salud" title="Estado del servidor"><i></i><b>—</b></span>
+        <span id="usuario" class="usuario"></span>
+        <button class="btn fantasma" id="salir">Salir</button>
+      </div>
+    </header>
+    <main id="vista" class="vista" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="avisos" class="avisos" aria-live="polite"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
