@@ -1,0 +1,9 @@
+# Caddy obtiene y renueva el certificado HTTPS (Let's Encrypt) automáticamente.
+# Reemplaza puno.tudominio.org por tu dominio (registro DNS tipo A al IP del VPS).
+puno.tudominio.org {
+    encode gzip
+    reverse_proxy 127.0.0.1:8001
+    request_body {
+        max_size 40MB
+    }
+}

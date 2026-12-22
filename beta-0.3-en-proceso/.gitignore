@@ -1,0 +1,9 @@
+**/__pycache__/
+**/.env
+**/.venv/
+/servidor/datos/
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite*
+**/*.jsonl

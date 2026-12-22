@@ -1,0 +1,10 @@
+**/__pycache__
+**/.venv
+**/.pytest_cache
+**/.env
+**/datos
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite*
+**/*.jsonl

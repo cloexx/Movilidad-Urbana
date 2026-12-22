@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Puno en movimiento</string>
+    <string name="canal_recorrido">Recorrido activo</string>
+    <string name="canal_sync">Sincronización</string>
+</resources>

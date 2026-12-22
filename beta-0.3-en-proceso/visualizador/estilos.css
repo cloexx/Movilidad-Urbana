@@ -1,0 +1,405 @@
+/* ==========================================================
+   VARIABLES GENERALES
+   ========================================================== */
+
+:root {
+    --azul: #0b3c5d;
+    --teal: #0f7c8c;
+    --gris: #8aa0ad;
+    --linea: #d3e0e7;
+    --fondo: #eef4f7;
+    --blanco: #ffffff;
+    --texto: #12212b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--texto);
+    background: var(--fondo);
+}
+
+
+/* ==========================================================
+   ENCABEZADO
+   ========================================================== */
+
+header {
+    background: var(--azul);
+    color: var(--blanco);
+    padding: 18px 24px;
+}
+
+h1 {
+    margin: 0 0 15px;
+    font-size: 24px;
+}
+
+h1 small {
+    margin-left: 10px;
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.aviso {
+    background: #f29f05;
+    color: var(--texto);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================================
+   TARJETAS DE ESTADÍSTICAS
+   ========================================================== */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tarjetas div {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.tarjetas span {
+    display: block;
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+.tarjetas b {
+    display: block;
+    font-size: 24px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   PESTAÑAS DE NAVEGACIÓN
+   ========================================================== */
+
+.pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 24px 0;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--linea);
+}
+
+.pestanas button {
+    border: none;
+    background: none;
+    padding: 12px 16px;
+    font: inherit;
+    color: var(--texto);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: background 0.2s;
+}
+
+.pestanas button:hover {
+    background: var(--fondo);
+}
+
+.pestanas button.activa {
+    border-color: var(--teal);
+    color: var(--teal);
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   CONTROLES DEL MAPA
+   ========================================================== */
+
+.controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 24px;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--linea);
+}
+
+.controles select {
+    font: inherit;
+    padding: 6px 10px;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    background: var(--blanco);
+}
+
+.leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-left: auto;
+    font-size: 13px;
+}
+
+.leyenda i {
+    display: inline-block;
+    width: 18px;
+    height: 5px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+
+/* ==========================================================
+   CONTENIDO PRINCIPAL Y MAPA
+   ========================================================== */
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    height: calc(100vh - 250px);
+    min-height: 480px;
+}
+
+#mapa {
+    width: 100%;
+    height: 100%;
+    background: #dbe4e9;
+}
+
+
+/* ==========================================================
+   PANEL LATERAL
+   ========================================================== */
+
+aside {
+    overflow-y: auto;
+    background: var(--blanco);
+    border-left: 1px solid var(--linea);
+    padding: 16px;
+}
+
+aside section {
+    margin-bottom: 16px;
+    padding: 14px;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+}
+
+aside h2 {
+    font-size: 16px;
+    margin: 0 0 10px;
+    color: var(--azul);
+}
+
+aside ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+aside li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--linea);
+    font-size: 13px;
+}
+
+aside li:last-child {
+    border-bottom: none;
+}
+
+aside li button {
+    font: inherit;
+    font-size: 12px;
+    margin-left: 6px;
+    padding: 4px 8px;
+    color: var(--teal);
+    background: var(--fondo);
+    border: 1px solid var(--linea);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+aside li button:hover {
+    background: var(--teal);
+    color: var(--blanco);
+}
+
+.nota {
+    color: #4d6270;
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   TABLAS DE PERFILES TEMPORALES
+   ========================================================== */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 12px;
+}
+
+td,
+th {
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--linea);
+    text-align: right;
+}
+
+td:first-child,
+th:first-child {
+    text-align: left;
+}
+
+th {
+    color: var(--azul);
+    background: var(--fondo);
+}
+
+.barra {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--teal);
+}
+
+
+/* ==========================================================
+   DESCARGAS
+   ========================================================== */
+
+.descargas a {
+    display: inline-block;
+    margin: 4px 6px 4px 0;
+    padding: 6px 8px;
+    color: var(--teal);
+    background: var(--fondo);
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.descargas a:hover {
+    background: var(--teal);
+    color: var(--blanco);
+}
+
+
+/* ==========================================================
+   CLAVE API Y BOTÓN DE PROCESAMIENTO
+   ========================================================== */
+
+.clave {
+    display: block;
+    margin: 12px 0;
+}
+
+.clave input {
+    display: block;
+    width: 100%;
+    padding: 9px;
+    margin-top: 5px;
+    font: inherit;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+}
+
+#procesar {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 600;
+    background: var(--teal);
+    color: var(--blanco);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#procesar:hover {
+    background: var(--azul);
+}
+
+#procesar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================================
+   DISEÑO RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 800px) {
+
+    main {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+    }
+
+    #mapa {
+        height: 60vh;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    aside {
+        border-left: none;
+    }
+
+    h1 small {
+        display: block;
+        margin-left: 0;
+        margin-top: 5px;
+    }
+
+    .leyenda {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 12px;
+    }
+
+    .pestanas {
+        padding: 8px 10px 0;
+    }
+
+    .pestanas button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .controles {
+        padding: 10px;
+    }
+
+    .tarjetas b {
+        font-size: 20px;
+    }
+}

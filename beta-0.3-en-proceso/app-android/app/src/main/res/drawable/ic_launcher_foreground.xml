@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Marca: red vial que crece (nodos y aristas) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#3B6E8F" android:strokeWidth="2.5" android:strokeLineCap="round"
+        android:pathData="M48,52 L51,40 M60,57 L66,67" />
+    <path android:strokeColor="#2DD4BF" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:pathData="M38,66 L48,52 L60,57 L70,40" />
+    <path android:fillColor="#0E1A26" android:strokeColor="#2DD4BF" android:strokeWidth="3"
+        android:pathData="M34,66a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z" />
+    <path android:fillColor="#2DD4BF" android:pathData="M44,52a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z" />
+    <path android:fillColor="#2DD4BF" android:pathData="M56,57a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z" />
+    <path android:fillColor="#34D399" android:pathData="M65,40a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" />
+    <path android:fillColor="#3B6E8F" android:pathData="M48.5,40a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0z" />
+    <path android:fillColor="#3B6E8F" android:pathData="M63.5,67a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0z" />
+</vector>
